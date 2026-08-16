@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KPA | Kozhiparambil Adholokam</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050505;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: #00ff8840;
+            filter: blur(180px);
+            border-radius: 50%;
+            top: -300px;
+            left: -250px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: #0066ff30;
+            filter: blur(180px);
+            border-radius: 50%;
+            bottom: -300px;
+            right: -200px;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 7%;
+
+            background: rgba(0,0,0,.65);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid #ffffff15;
+
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #00ff88;
+
+            text-shadow:
+                0 0 10px #00ff88,
+                0 0 30px #00ff8855;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+
+            margin-left: 30px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #00ff88;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 20px 50px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .small-title {
+            color: #00ff88;
+
+            letter-spacing: 8px;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(80px, 18vw, 190px);
+
+            line-height: .8;
+
+            font-weight: 1000;
+
+            letter-spacing: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #00ff88
+            );
+
+            -webkit-background-clip: text;
+            color: transparent;
+
+            filter:
+                drop-shadow(0 0 20px #00ff8840);
+
+            animation: appear 1.5s ease;
+        }
+
+        .team-name {
+            margin-top: 35px;
+
+            font-size: clamp(18px, 4vw, 32px);
+
+            letter-spacing: 6px;
+
+            color: #ddd;
+        }
+
+        .tagline {
+            margin-top: 20px;
+
+            color: #777;
+
+            letter-spacing: 3px;
+        }
+
+        .hero-button {
+            display: inline-block;
+
+            margin-top: 40px;
+
+            padding: 15px 35px;
+
+            border: 1px solid #00ff88;
+
+            color: #00ff88;
+
+            text-decoration: none;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: #00ff88;
+
+            color: black;
+
+            box-shadow:
+                0 0 20px #00ff88,
+                0 0 60px #00ff8840;
+
+            transform: translateY(-4px);
+        }
+
+        /* MEMBERS */
+
+        .section {
+            padding: 100px 7%;
+
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 6vw, 65px);
+
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #777;
+
+            margin-bottom: 60px;
+        }
+
+        .members {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+        .member {
+            padding: 30px 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff08,
+                    #00ff8805
+                );
+
+            border: 1px solid #ffffff12;
+
+            border-radius: 15px;
+
+            transition: .35s;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .member::before {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            background: #00ff88;
+
+            filter: blur(70px);
+
+            opacity: 0;
+
+            transition: .35s;
+        }
+
+        .member:hover {
+            transform: translateY(-8px);
+
+            border-color: #00ff8866;
+
+            box-shadow:
+                0 15px 40px #000;
+        }
+
+        .member:hover::before {
+            opacity: .2;
+        }
+
+        .number {
+            color: #00ff88;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 15px;
+        }
+
+        .member h3 {
+            font-size: 16px;
+
+            letter-spacing: 1px;
+        }
+
+        /* MEMORIES */
+
+        .memories {
+            padding: 100px 7%;
+
+            background:
+                linear-gradient(
+                    #00000080,
+                    #001a0d80
+                );
+
+            text-align: center;
+        }
+
+        .memory-button {
+            display: inline-block;
+
+            margin: 20px 0 50px;
+
+            padding: 18px 45px;
+
+            border-radius: 50px;
+
+            background: #00ff88;
+
+            color: #00150a;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            box-shadow:
+                0 0 25px #00ff8850;
+
+            transition: .3s;
+        }
+
+        .memory-button:hover {
+            transform: scale(1.06);
+
+            box-shadow:
+                0 0 30px #00ff88,
+                0 0 80px #00ff8840;
+        }
+
+        .gallery {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+        .gallery img {
+            width: 100%;
+
+            height: 320px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            border: 1px solid #ffffff15;
+
+            transition: .4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+
+            border-color: #00ff88;
+
+            box-shadow:
+                0 0 30px #00ff8830;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            border-top: 1px solid #ffffff10;
+
+            color: #666;
+        }
+
+        footer strong {
+            color: #00ff88;
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .members {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 18px 20px;
+            }
+
+            nav a {
+                margin-left: 12px;
+
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            h1 {
+                letter-spacing: 5px;
+            }
+
+            .team-name {
+                letter-spacing: 3px;
+            }
+
+            .members {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 260px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            KPA
+        </div>
+
+        <div>
+            <a href="#home">HOME</a>
+            <a href="#members">MEMBERS</a>
+            <a href="#memories">MEMORIES</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-title">
+                KOZHIPARAMBIL ADHOLOKAM
+            </div>
+
+            <h1>
+                KPA
+            </h1>
+
+            <div class="team-name">
+                KOZHIPARAMBIL ADHOLOKAM
+            </div>
+
+            <p class="tagline">
+                ONE TEAM • ONE VIBE • COUNTLESS MEMORIES
+            </p>
+
+            <a
+                href="#members"
+                class="hero-button"
+            >
+                MEET THE TEAM
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMBERS -->
+
+    <section
+        class="section"
+        id="members"
+    >
+
+        <h2 class="section-title">
+            THE TEAM
+        </h2>
+
+        <p class="section-subtitle">
+            The people behind KPA
+        </p>
+
+
+        <div class="members">
+
+            <div class="member">
+                <div class="number">01</div>
+                <h3>STIYON PULIJO</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">02</div>
+                <h3>JAAN JOBY</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">03</div>
+                <h3>TERIN TOM</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">04</div>
+                <h3>ENOSH</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">05</div>
+                <h3>ELWIN PB</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">06</div>
+                <h3>ALBINO BINOD</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">07</div>
+                <h3>JEVAN PETER</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">08</div>
+                <h3>ABHINAV</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">09</div>
+                <h3>ISHAN ALEX</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">10</div>
+                <h3>FERNANDO DENNY</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">11</div>
+                <h3>REON JIPSON</h3>
+            </div>
+
+            <div class="member">
+                <div class="number">12</div>
+                <h3>ALPHONES</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MEMORIES -->
+
+    <section
+        class="memories"
+        id="memories"
+    >
+
+        <h2 class="section-title">
+            MEMORIES
+        </h2>
+
+        <p class="section-subtitle">
+            Moments that belong to KPA
+        </p>
+
+        <a
+            href="#gallery"
+            class="memory-button"
+        >
+            📸 VIEW OUR MEMORIES
+        </a>
+
+
+        <div
+            class="gallery"
+            id="gallery"
+        >
+
+            <img
+                src="kpa1.WEBP"
+                alt="KPA Memory 1"
+            >
+
+            <img
+                src="kpa2.WEBP"
+                alt="KPA Memory 2"
+            >
+
+            <img
+                src="kpa3.WEBP"
+                alt="KPA Memory 3"
+            >
+
+            <img
+                src="kpa4.WEBP"
+                alt="KPA Memory 4"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            <strong>KPA</strong>
+            — Kozhiparambil Adholokam
+        </p>
+
+        <p>
+            Made with memories ❤️
+        </p>
+
+    </footer>
+
+
+</body>
+</html>

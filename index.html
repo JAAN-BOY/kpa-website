@@ -25,7 +25,7 @@
             overflow-x: hidden;
         }
 
-        /* BACKGROUND */
+        /* BACKGROUND GLOW */
 
         body::before {
             content: "";
@@ -53,13 +53,12 @@
             z-index: -1;
         }
 
-        /* NAVBAR */
+        /* NAVIGATION */
 
         nav {
             position: fixed;
             top: 0;
             left: 0;
-
             width: 100%;
 
             display: flex;
@@ -68,7 +67,7 @@
 
             padding: 20px 7%;
 
-            background: rgba(0,0,0,.65);
+            background: rgba(0, 0, 0, 0.65);
             backdrop-filter: blur(15px);
 
             border-bottom: 1px solid #ffffff15;
@@ -80,6 +79,7 @@
             font-size: 28px;
             font-weight: 900;
             letter-spacing: 4px;
+
             color: #00ff88;
 
             text-shadow:
@@ -96,7 +96,7 @@
             font-size: 13px;
             font-weight: bold;
 
-            transition: .3s;
+            transition: 0.3s;
         }
 
         nav a:hover {
@@ -134,7 +134,7 @@
         h1 {
             font-size: clamp(80px, 18vw, 190px);
 
-            line-height: .8;
+            line-height: 0.8;
 
             font-weight: 1000;
 
@@ -147,6 +147,7 @@
             );
 
             -webkit-background-clip: text;
+
             color: transparent;
 
             filter:
@@ -190,7 +191,7 @@
 
             font-weight: bold;
 
-            transition: .3s;
+            transition: 0.3s;
         }
 
         .hero-button:hover {
@@ -205,7 +206,7 @@
             transform: translateY(-4px);
         }
 
-        /* MEMBERS */
+        /* SECTIONS */
 
         .section {
             padding: 100px 7%;
@@ -224,6 +225,8 @@
 
             margin-bottom: 60px;
         }
+
+        /* MEMBERS */
 
         .members {
             display: grid;
@@ -252,28 +255,11 @@
 
             border-radius: 15px;
 
-            transition: .35s;
+            transition: 0.35s;
 
             position: relative;
 
             overflow: hidden;
-        }
-
-        .member::before {
-            content: "";
-
-            position: absolute;
-
-            width: 100px;
-            height: 100px;
-
-            background: #00ff88;
-
-            filter: blur(70px);
-
-            opacity: 0;
-
-            transition: .35s;
         }
 
         .member:hover {
@@ -283,10 +269,6 @@
 
             box-shadow:
                 0 15px 40px #000;
-        }
-
-        .member:hover::before {
-            opacity: .2;
         }
 
         .number {
@@ -343,7 +325,7 @@
             box-shadow:
                 0 0 25px #00ff8850;
 
-            transition: .3s;
+            transition: 0.3s;
         }
 
         .memory-button:hover {
@@ -353,6 +335,8 @@
                 0 0 30px #00ff88,
                 0 0 80px #00ff8840;
         }
+
+        /* PHOTO GALLERY */
 
         .gallery {
             display: grid;
@@ -378,7 +362,9 @@
 
             border: 1px solid #ffffff15;
 
-            transition: .4s;
+            transition: 0.4s;
+
+            display: block;
         }
 
         .gallery img:hover {
@@ -406,23 +392,31 @@
             color: #00ff88;
         }
 
+        footer p {
+            margin: 10px;
+        }
+
         /* ANIMATION */
 
         @keyframes appear {
 
             from {
                 opacity: 0;
-                transform: translateY(40px) scale(.9);
+                transform:
+                    translateY(40px)
+                    scale(0.9);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform:
+                    translateY(0)
+                    scale(1);
             }
 
         }
 
-        /* MOBILE */
+        /* TABLET */
 
         @media (max-width: 850px) {
 
@@ -432,6 +426,8 @@
             }
 
         }
+
+        /* MOBILE */
 
         @media (max-width: 600px) {
 
@@ -473,12 +469,17 @@
                 padding: 80px 20px;
             }
 
+            .memories {
+                padding: 80px 20px;
+            }
+
         }
 
     </style>
 </head>
 
 <body>
+
 
     <!-- NAVIGATION -->
 
@@ -489,9 +490,19 @@
         </div>
 
         <div>
-            <a href="#home">HOME</a>
-            <a href="#members">MEMBERS</a>
-            <a href="#memories">MEMORIES</a>
+
+            <a href="#home">
+                HOME
+            </a>
+
+            <a href="#members">
+                MEMBERS
+            </a>
+
+            <a href="#memories">
+                MEMORIES
+            </a>
+
         </div>
 
     </nav>
@@ -499,7 +510,10 @@
 
     <!-- HOME -->
 
-    <section class="hero" id="home">
+    <section
+        class="hero"
+        id="home"
+    >
 
         <div class="hero-content">
 
@@ -549,65 +563,78 @@
 
         <div class="members">
 
+
             <div class="member">
                 <div class="number">01</div>
                 <h3>STIYON PULIJO</h3>
             </div>
+
 
             <div class="member">
                 <div class="number">02</div>
                 <h3>JAAN JOBY</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">03</div>
                 <h3>TERIN TOM</h3>
             </div>
+
 
             <div class="member">
                 <div class="number">04</div>
                 <h3>ENOSH</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">05</div>
                 <h3>ELWIN PB</h3>
             </div>
+
 
             <div class="member">
                 <div class="number">06</div>
                 <h3>ALBINO BINOD</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">07</div>
                 <h3>JEVAN PETER</h3>
             </div>
+
 
             <div class="member">
                 <div class="number">08</div>
                 <h3>ABHINAV</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">09</div>
                 <h3>ISHAN ALEX</h3>
             </div>
+
 
             <div class="member">
                 <div class="number">10</div>
                 <h3>FERNANDO DENNY</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">11</div>
                 <h3>REON JIPSON</h3>
             </div>
 
+
             <div class="member">
                 <div class="number">12</div>
                 <h3>ALPHONES</h3>
             </div>
+
 
         </div>
 
@@ -629,6 +656,7 @@
             Moments that belong to KPA
         </p>
 
+
         <a
             href="#gallery"
             class="memory-button"
@@ -637,13 +665,32 @@
         </a>
 
 
+        <!-- PHOTO GALLERY -->
+
         <div
             class="gallery"
             id="gallery"
-        ><img src="kpa1.webp" alt="KPA Memory 1">
-<img src="kpa2.webp" alt="KPA Memory 2">
-<img src="kpa3.webp" alt="KPA Memory 3">
-<img src="kpa4.webp" alt="KPA Memory 4">
+        >
+
+            <img
+                src="./kpa1.webp"
+                alt="KPA Memory 1"
+            >
+
+            <img
+                src="./kpa2.webp"
+                alt="KPA Memory 2"
+            >
+
+            <img
+                src="./kpa3.webp"
+                alt="KPA Memory 3"
+            >
+
+            <img
+                src="./kpa4.webp"
+                alt="KPA Memory 4"
+            >
 
         </div>
 
